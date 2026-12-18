@@ -667,6 +667,16 @@ main:has(#mac3b){width:100%;max-width:none;padding:0;margin:0}
 .seg.on .count{background:var(--ink);color:var(--accent)}
 .marketFilters{display:flex;gap:8px;align-items:center}
 .marketFilters #lookup{flex:1;min-width:0}
+.marketMeta{display:flex;align-items:baseline;gap:8px}
+.marketMeta small{color:var(--mut)}
+.marketMeta:has(#marketCount:empty){display:none}
+.title:has(.titleStat){position:relative}
+.titleStat{position:absolute;right:0;bottom:0;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.titleStat .ey{font-size:11px;line-height:13px;color:var(--mut)}
+.titleStat b{font-family:var(--display);font-weight:400;letter-spacing:.4px;line-height:1.05;font-size:clamp(22px,5.6vw,30px);color:var(--text);font-variant-numeric:tabular-nums}
+@media(max-width:340px){.titleStat .ey{display:none}.titleStat b{font-size:19px}.titleStat.uzun b{font-size:16px}}
+@media(min-width:640px) and (max-height:500px){.titleStat{position:static;margin-left:12px} main:has(.marketCard) .title>div{width:auto;flex:1}}
+#affordBtn[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#0b0b0e}
 .unit{color:var(--mut);font-weight:600}
 .fee{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.fee svg{flex:none;color:var(--accent)}
 .stWarn{display:inline-block;padding:2px 8px;background:#d6283233;color:#ff9aa0;font-weight:800;border-radius:var(--r-s)}.stWarn.stList{background:#ffffff14;color:var(--mut)}
@@ -801,6 +811,7 @@ main:has(#mac3b){width:100%;max-width:none;padding:0;margin:0}
  #results tr:active{background:var(--panel-3,#26262e)}
  #results td:nth-child(5){grid-area:age;text-align:right!important}
  #results td:nth-child(4){grid-area:pos;color:var(--accent);font-weight:800;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:380px){#results td:nth-child(4){font-size:14px}} /* 4 mevkili oyuncu (SĞK/SĞB/OOS/SĞO) 360 px'de sığsın */
  #results td:nth-child(6){grid-area:q;align-self:center;justify-self:end;text-align:right!important}
  #results td:nth-child(6) .rating{font-size:26px;min-width:44px;padding:4px 6px;text-align:center}
  #results td:nth-child(8){grid-area:price;font-weight:800;font-size:15px}
@@ -1291,17 +1302,68 @@ dialog#modal>.stack>.between>.mini{min-width:44px;min-height:44px}
 .histHead{display:flex;align-items:center;justify-content:space-between;gap:12px}.histHead .histSeg{margin-left:auto}
 .histSeg{display:grid;grid-template-columns:48px 48px;gap:4px}.histSeg button{min-height:44px;padding:0;display:grid;place-items:center}
 .histSeg .on{background:var(--accent);color:var(--ink)}
-.histList{display:grid;align-content:start}
-.histRow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:54px;padding:7px 0;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;color:inherit}
-.histRow:last-child{border-bottom:0}
+.histList,.tradeGroup,.tradeCard{display:grid;gap:8px;min-width:0}
+.tradeGroup h3{margin:0;font:400 18px/1.3 var(--display)}
+.tradeGroup h3::before{content:"";display:inline-block;width:4px;height:16px;margin-right:8px;background:var(--accent);vertical-align:middle}
+.tradeCard,.histRow{background:#1b1b22;border:1px solid #ffffff12;border-radius:8px;padding:10px;position:relative}
+.tradePlayer,.histRow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px}
+.tradePlayer .plate{width:42px;height:42px;font-size:23px}
+.tradeName,.tradeClub,.tradeValue{display:flex;align-items:center;gap:6px;min-width:0}
+.tradeName b,.histName b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tradeName b{font-size:16px}
+.tradePlayer small,.tradeValue small,.histFee small{color:var(--mut);font-size:12px}
+.tradeValue{justify-content:space-between;border-top:1px solid var(--line);padding-top:7px}
+.tradeValue strong,.histFee b{display:block;font:400 21px/1.3 var(--display);white-space:nowrap}
+.tradeChip{--tone:var(--mid);color:var(--tone);background:color-mix(in srgb,var(--tone) 10%,transparent);padding:5px 7px;border-radius:5px;font-size:12px;font-weight:700;text-align:center;text-wrap:balance}
+.tradeActions{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;position:relative;z-index:1}
+.tradeActions button{min-height:44px;padding:6px}
+.tradeOpen{position:absolute;inset:0;width:100%;height:100%;background:none;border:0}
+.tradeOpen:hover{background:#ffffff05}
+.tradeOpen:focus-visible{outline:2px solid var(--accent)}
+.histRow{width:100%;text-align:left;color:inherit}
+.histRow.mine{box-shadow:inset 3px 0 var(--accent);background:color-mix(in srgb,var(--accent) 10%,#1b1b22)}
 .histClubs{display:flex;align-items:center;gap:3px;color:var(--mut)}
-.histName{min-width:0;display:grid;gap:2px}.histName>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.histName b,.histFee b{font-size:15px}.histName small,.histFee small{font-size:12px;font-weight:500;color:var(--mut)}
-.histFee{display:grid;gap:2px;text-align:right;white-space:nowrap}
-@media(max-width:480px){
- .histRow{gap:4px 6px}
+.histName{display:grid;min-width:0;gap:3px}
+.histName b{font-size:15px}
+.histName small{font-size:14px;color:var(--mut);font-weight:500;overflow-wrap:anywhere}
+.histFee{display:grid;text-align:right;white-space:nowrap}
+.histFee b{font-size:17px}
+@media(max-width:540px){
+ .histRow{grid-template-columns:auto minmax(0,1fr) auto auto;gap:5px 6px;padding:8px}
  .histName{display:contents}
- .histName small{grid-area:2/1/3/-1;white-space:normal;overflow-wrap:anywhere;text-align:center;font-size:14px}
+ .histName small{grid-area:2/1/3/4;text-align:left}
+ .histFee{display:contents}
+ .histFee b{grid-area:1/3/2/5;text-align:right}
+ .histFee small{grid-area:2/4;text-align:right}
+}
+@media(max-width:350px){
+ .tradeCard{padding:8px}
+ .tradeChip{font-size:11px;padding:4px}
+ .histFee b{font-size:15px}
+ .histClubs{gap:1px}
+}
+@media(min-width:600px) and (max-height:500px){
+ .offerRow{grid-template-columns:1fr 1fr;align-items:center;padding:6px}
+ .offerRow .tradeValue{grid-area:1/2;border:0;padding:0}
+}
+
+/* Gelen tekliflerde alıcı kulüp, oyuncu ve bedel */
+.incoming .tradeClub b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff;font:400 20px/1.25 var(--display)}
+.incoming .tradeClub .badge{flex:none}
+.incoming .tradePlayer{grid-template-columns:minmax(0,1fr) auto}
+.incoming .bidHead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;margin:-8px -8px 0;padding:8px;background:#ffffff08;border-bottom:1px solid var(--line);border-radius:7px 7px 0 0}
+.incoming .tradeValue{display:grid;justify-items:end;gap:2px;padding:0;border:0}
+.incoming .tradeChip{padding:3px 6px;max-width:124px}
+.incoming .tradeValue strong{font-size:20px}
+@media(max-width:350px){
+ .incoming .tradeClub b{font-size:18px}
+ .incoming .tradeValue strong{font-size:18px}
+ .incoming .tradeChip{max-width:98px}
+}
+@media(min-width:600px) and (max-height:500px){
+ .offerRow.incoming{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .incoming .bidHead{grid-row:1/3;margin:0;border:0}
+ .incoming .tradeActions{grid-column:2}
 }
 .seatActions{display:flex;gap:8px}.seatActions .mini{flex:1;min-height:44px;white-space:nowrap}
 /* Davet: tek büyük kod (gösterilir ve yazılır), altında durum satırı */
@@ -1370,13 +1432,6 @@ dialog#modal>.stack>.between>.mini{min-width:44px;min-height:44px}
  .leaguePage .two th:last-child{width:48px}
  #modal>.stack>.data th{letter-spacing:.5px}
  .teamSquad tr:has(.link){cursor:pointer}
- .offerClubs{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;margin-block:6px}
- .offerClubs>.row:last-child{flex-direction:row-reverse;text-align:right}
- .offerRow>div{width:100%}
- .offerRow>div.row{justify-content:space-between}
- .offerRow>div.row:has(>button+button){display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:12px}
- .offerClubs .label{font-size:14px;overflow-wrap:break-word}
- .offerClubs .label small{font-size:12px}
  .sponsorSlot .dealRow.signed{grid-template-areas:"logo name name" "logo pay pay" "bar bar bar" "meta meta meta";row-gap:4px}
  .sponsorSlot .dealPay{color:var(--mut);font-size:14px}
  .sponsorSlot .dealRow:not(.signed)>b{font-size:14px}
@@ -1390,13 +1445,10 @@ dialog#modal>.stack>.between>.mini{min-width:44px;min-height:44px}
  main:has(.marketCard) .title h2{font-size:24px;margin-top:0!important}
  .marketCard{padding-block:8px;gap:8px}
  .marketCard .seg{min-height:44px;padding-block:2px}
- .marketCard .offerRow{padding-block:6px;gap:6px}
- .marketCard :is(.scoutForm,.offerRow) button{min-height:44px;padding-block:6px}
+ .marketCard .scoutForm button{min-height:44px;padding-block:6px}
 }
 @media(max-width:389px){
  .trainingPlan .planTabs .tabs button{flex-direction:column;justify-content:center;gap:2px;padding:4px 1px}
- .offerClubs>.row,.offerClubs>.row:last-child{flex-direction:column;text-align:center;gap:4px}
- .offerClubs{align-items:start}
  .scoutForm select{padding-left:6px;font-size:13px}
  .roomline.card{padding-inline:10px}
  .roomline summary{font-size:13px;gap:4px}
@@ -1447,8 +1499,35 @@ dialog#modal>.stack>.between>.mini{min-width:44px;min-height:44px}
 #mac3b .subBar button{flex:none;min-height:44px;margin:0}
 @media (orientation:landscape) and (max-height:500px){#mac3b .macEkrani:has(.me-kap .liveControls[class*=sheet-]) .me-anlatim{right:calc(min(440px,54%) + 8px);left:8px;width:auto;max-width:none;transform:none}}
 .subBar{display:flex;align-items:center;gap:8px;min-height:52px}.subBar .fill{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.subBar i{font-style:normal;font-weight:900}.subBar .out{color:var(--low)}.subBar .in{color:var(--good)}
+/* D10 · Maçın oyuncusu: katkı satırı reyting kutusunun altına da uzanır; 320 px'de "SLK · 2 gol · 1 asist · 120 dk" tek satır kalır, kart büyümez. */
+div.starCard{row-gap:2px}
+.starCard .starInfo{display:contents}
+.starCard .starClub{grid-row:1/4}
+.starCard .starInfo>small:first-child{grid-column:2;grid-row:1}
+.starCard .starInfo>b{grid-column:2;grid-row:2}
+.starCard .starInfo>small:last-child{grid-column:2/4;grid-row:3}
+.starCard .rateBox{grid-column:3;grid-row:1/3}
+/* A6 denetimi (18.12.2026): 420 px ve altında değişiklik kartının ikinci satırı (form · enerji · moral · maç puanı) tam genişlik; güç plakası adın sağında.
+   Önce 360 px'de puan plakanın altında kalıyordu ("6,"). İki sütunda kartlar aynı boy kalır. */
+@media (max-width:420px){
+ #mac3b .subs .subplayer{grid-template-columns:minmax(0,1fr) auto 26px;grid-template-areas:"ad durum guc" "hal hal hal";gap:3px 4px;padding:4px 5px 5px 7px}
+ #mac3b .subs .subplayer .rating.plate{width:26px;height:26px;font-size:15px}
+ #mac3b .subs .subplayer .cond{gap:3px;min-width:0}
+ #mac3b .subs .cond .trend{width:17px}
+ #mac3b .subs .cond .meter{padding:0 3px 0 2px}
+ #mac3b .subs .cond .meter svg{width:12px;height:12px}
+ #mac3b .subs .subplayer .cond .subRate{min-width:30px;font-size:13px;white-space:nowrap}
+}
+@media (max-width:340px){
+ #mac3b .subs .subplayer .cond{gap:2px}
+ #mac3b .subs .cond .meter{padding:0 2px 0 1px}
+ #mac3b .subs .subplayer .cond .subRate{min-width:27px;padding:0 3px}
+}
+/* A6 denetimi (18.12.2026): canlı maçta bildirim skor, dakika ve maç düğmelerinin altında çıkar; skoru örtmez. */
+body:has(#mac3b) #toast{top:calc(70px + env(safe-area-inset-top))!important}
+@media (orientation:landscape) and (max-height:500px){body:has(#mac3b) #toast{top:calc(84px + env(safe-area-inset-top))!important}}
 
-</style></head><body><input id="file" type="file" hidden="" accept=".json"><div id="app"><header class="top"><div class="shell between"><div class="brand"><svg viewBox="0 0 42 36" fill="#bcf650" aria-hidden="true"><path transform="matrix(1 0 -.26 1 4.68 0)" d="M18.5 .2A18 18 0 0 0 18.5 35.8V28A10.3 10.3 0 0 1 18.5 8ZM23.5 .2A18 18 0 0 1 23.5 35.8V28A10.3 10.3 0 0 0 23.5 8Z"></path><path d="M26.3 18a5.3 5.3 0 1 1-10.6 0 5.3 5.3 0 1 1 10.6 0"></path></svg>SANTRA<small>FUTBOL MENAJERİ</small></div><span class="tag">2026 / 27</span></div></header><main class="entryMain"><div class="entry"><section class="entryPoster"><div class="posterBg"></div><div class="posterTags"><span class="ptag light">BAVB GAMES</span><span class="ptag">BYBRQOFFICIAL</span></div><div class="posterBody"><h1 class="heroLines" aria-label="Senin kariyerin. Senin kulübün. Senin hikayen."><span class="heroWord">Senin</span><span class="heroList"><span>kariyerin<b>.</b></span><span>kulübün<b>.</b></span><span>hikayen<b>.</b></span></span></h1></div></section><div class="card stack entryCard yayinGiris"><input id="roomInput" class="davetGir" maxlength="60" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="K7PM-4XQ2" aria-label="Davet kodu" value=""><button class="prime w">Katıl</button><p id="conn" role="status"></p><details><summary>Menajer kodum var</summary><input id="returnKey" autocomplete="off" placeholder="Kişisel menajer kodu" aria-label="Kişisel menajer kodu"></details></div></div></main></div><dialog id="modal"></dialog><div id="toast"></div><script>(()=>{const V={iv:'D7bO4eDYBIDnS2cQ',tur:310000,k:[{"t":"1J6HIOJ939NQmded8tH/OQ==","i":"Nx0qbJJBg3tADiBB","s":"etm6FOmsWT5DDYuxsPu1MN7OxwgKLzzzGN6pUUCeOSYzO18T5cyV+lDeDNS0klv4"},{"t":"cxiwMb/NgfiH1rCAM3xg5Q==","i":"/hWhRA3CoUvFRrR8","s":"8ZvOv8T3nkq8vYyEjFCd8esdrRfEw9xBEvgHyBB1NC8pPFZaafxSHCc4Y1Tz/1bb"}]},B=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+</style></head><body><input id="file" type="file" hidden="" accept=".json"><div id="app"><header class="top"><div class="shell between"><div class="brand"><svg viewBox="0 0 42 36" fill="#bcf650" aria-hidden="true"><path transform="matrix(1 0 -.26 1 4.68 0)" d="M18.5 .2A18 18 0 0 0 18.5 35.8V28A10.3 10.3 0 0 1 18.5 8ZM23.5 .2A18 18 0 0 1 23.5 35.8V28A10.3 10.3 0 0 0 23.5 8Z"></path><path d="M26.3 18a5.3 5.3 0 1 1-10.6 0 5.3 5.3 0 1 1 10.6 0"></path></svg>SANTRA<small>FUTBOL MENAJERİ</small></div><span class="tag">2026 / 27</span></div></header><main class="entryMain"><div class="entry"><section class="entryPoster"><div class="posterBg"></div><div class="posterTags"><span class="ptag light">BAVB GAMES</span><span class="ptag">BYBRQOFFICIAL</span></div><div class="posterBody"><h1 class="heroLines" aria-label="Senin kariyerin. Senin kulübün. Senin hikayen."><span class="heroWord">Senin</span><span class="heroList"><span>kariyerin<b>.</b></span><span>kulübün<b>.</b></span><span>hikayen<b>.</b></span></span></h1></div></section><div class="card stack entryCard yayinGiris"><input id="roomInput" class="davetGir" maxlength="60" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="K7PM-4XQ2" aria-label="Davet kodu" value=""><button class="prime w">Katıl</button><p id="conn" role="status"></p><details><summary>Menajer kodum var</summary><input id="returnKey" autocomplete="off" placeholder="Kişisel menajer kodu" aria-label="Kişisel menajer kodu"></details></div></div></main></div><dialog id="modal"></dialog><div id="toast"></div><script>(()=>{const V={iv:'hrMAgLOysCDQ+9TN',tur:310000,k:[{"t":"dqnUAsPZLS7hu/QYMOjhZw==","i":"Rd1WOrGpPj5s3B8z","s":"pZ4JXKjU01SonyoCn2pbB86P1jM+EsOU8QF1IXtlB0BPlBnaCUgJkPiao6crUNYq"},{"t":"Dpz/VnKOtGKtrSHYTcfUxA==","i":"reJENBIH0HPuB7Qt","s":"XjVz8h6Cb6bwv0oNr5xIJWrfcpP9DSTVzZm+k+8JF7khTPB2PWKAQfOgZKWQ/xRJ"}]},B=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const yaz=(t,h)=>{const e=document.getElementById('conn');if(e){e.textContent=t;e.className=h?'bad':''}},norm=s=>String(s||'').trim().toUpperCase().split('#').pop().replace(/[\s-]/g,'');
 async function ac(kod,kisisel,sessiz){
  if(!/^[A-Z2-9]{8}$/.test(kod)){if(!sessiz)yaz('Kod 8 harf ve rakam.',true);return}
