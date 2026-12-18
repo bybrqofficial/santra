@@ -239,7 +239,7 @@ td .label b{font-weight:600}
 .upcoming .link{padding:0}
 .upcoming .tag{justify-self:end}
 .chatBox{min-height:330px}
-#chatLog{flex:1 1 0;height:0;min-height:195px;overflow-y:auto;overscroll-behavior:contain;background:#16161b;border-radius:12px;border:1px solid var(--line);padding:12px;scrollbar-width:thin;overflow-wrap:anywhere}
+#chatLog{flex:1 0 auto;min-height:195px;background:#16161b;border-radius:12px;border:1px solid var(--line);padding:12px;overflow-wrap:anywhere}
 #chatLog>div{font-size:14px;line-height:1.4}
 #chatLog>div+div{margin-top:6px}
 #chatLog b{font-weight:800}
@@ -663,7 +663,15 @@ main:has(#mac3b){width:100%;max-width:none;padding:0;margin:0}
    Pencere: logo · ad başlığı, yaş | mevki | güç, sayısız gelişim çubuğu, teklif telefonda kaydırmasız. */
 .iconBtn{flex:none;width:44px;min-width:44px;padding:0;display:grid;place-items:center}
 .segBar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-.scoutForm{display:grid;grid-template-columns:1fr 1fr;gap:8px}.scoutForm select{min-height:44px;font-size:14px;padding-left:10px}.scoutForm>button,.scoutForm>.scoutWait{min-height:44px;display:flex;align-items:center;justify-content:center}
+.scoutForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.scoutForm select,.scoutForm #scoutTraitBtn{min-height:44px;font-size:14px;padding-left:10px}
+#scoutTraitBtn{position:relative;text-align:left;padding-right:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#scoutTraitBtn:not(:hover){background-color:#101014}
+#scoutTraitBtn::after{content:"";position:absolute;right:10px;top:calc(50% - 2px);border:5px solid transparent;border-bottom:0;border-top-color:#aabccb}
+#scoutTraitBtn[aria-expanded=true]::after{transform:rotate(180deg)}
+#scoutTraits:not([hidden]){grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#scoutTraits button{min-height:44px;padding-inline:2px;white-space:nowrap;font-size:13px}
+.scoutForm>.prime,.scoutForm>.scoutWait{grid-column:1/-1;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center}
 .seg{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:6px 2px;font:800 11px/1.1 var(--body);letter-spacing:.3px}
 .seg span{white-space:nowrap}
 @media(max-width:380px){
@@ -672,18 +680,22 @@ main:has(#mac3b){width:100%;max-width:none;padding:0;margin:0}
 }
 .seg .count{position:absolute;top:4px;right:calc(50% - 22px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--accent);color:var(--ink);font:800 11px/16px var(--body)}
 .seg.on .count{background:var(--ink);color:var(--accent)}
-.marketFilters{display:flex;gap:8px;align-items:center}
+.marketFilters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .marketFilters #lookup{flex:1;min-width:0}
-.marketMeta{display:flex;align-items:baseline;gap:8px}
-.marketMeta small{color:var(--mut)}
-.marketMeta:has(#marketCount:empty){display:none}
+#positionFilters:not([hidden]){flex:0 0 100%;display:grid;grid-template-columns:1fr 1fr 1.25fr 1fr;gap:4px}
+#positionFilters button{padding-inline:2px;white-space:nowrap;font-size:13px}
+@media(max-width:340px){
+ .marketFilters{gap:4px}
+ .marketFilters #lookup{padding-inline:8px}
+ #positionFilters button{font-size:12px}
+}
 .title:has(.titleStat){position:relative}
 .titleStat{position:absolute;right:0;bottom:0;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
 .titleStat .ey{font-size:11px;line-height:13px;color:var(--mut)}
 .titleStat b{font-family:var(--display);font-weight:400;letter-spacing:.4px;line-height:1.05;font-size:clamp(22px,5.6vw,30px);color:var(--text);font-variant-numeric:tabular-nums}
 @media(max-width:340px){.titleStat .ey{display:none}.titleStat b{font-size:19px}.titleStat.uzun b{font-size:16px}}
 @media(min-width:640px) and (max-height:500px){.titleStat{position:static;margin-left:12px} main:has(.marketCard) .title>div{width:auto;flex:1}}
-#affordBtn[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#0b0b0e}
+.marketFilters button[aria-pressed=true],#scoutTraits button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#0b0b0e}
 .unit{color:var(--mut);font-weight:600}
 .fee{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.fee svg{flex:none;color:var(--accent)}
 .stWarn{display:inline-block;padding:2px 8px;background:#d6283233;color:#ff9aa0;font-weight:800;border-radius:var(--r-s)}.stWarn.stList{background:#ffffff14;color:var(--mut)}
@@ -797,7 +809,8 @@ main:has(#mac3b){width:100%;max-width:none;padding:0;margin:0}
 }
 .teamSquad .rating{font-size:16px}
 @media(max-width:600px),(orientation:landscape) and (max-height:500px){
- .marketFilters{position:sticky;top:0;z-index:6;margin-inline:-12px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+ .marketCard:has(.marketFilters){gap:8px}
+ .marketFilters{position:sticky;top:0;z-index:6;margin-inline:-12px;padding:6px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
  .tabs button{min-height:44px}
  :is(.roster,[id=results]) .data{overflow:visible}
  :is(.roster,[id=results]) table{display:block;min-width:0!important}
@@ -1035,10 +1048,12 @@ main:has(#mac3b){width:100%;max-width:none;padding:0;margin:0}
 
 
 /* D09 · Sponsor, Bütçe, Bahis Tahminleri, Kariyer: tek sütun, satır kartları */
-.finance .stats,.sponsorPage .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;border:0}
-.sponsorPage .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.finance .stats,.sponsorPage .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:0}
+.finance .stats{grid-auto-rows:1fr}
 .finance .stats>div,.sponsorPage .stats>div{align-items:center;justify-content:center;min-height:64px;padding:8px 6px;background:#1d1d23;border:0!important;border-radius:6px;box-shadow:none}
-@media(max-width:800px){.finance .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(orientation:landscape) and (max-height:500px){
+ .finance .stats>div{flex-direction:row;gap:8px;min-height:32px;padding-block:4px}
+}
 .holdRow{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;text-align:left}
 .ledger thead{display:none}
 .ledger table,.ledger tbody{display:block;width:100%}
@@ -1191,8 +1206,7 @@ dialog#modal>.stack>.between>.mini{min-width:44px;min-height:44px}
 /* Uyarı balonu: tüm bildirimler üst ortada, pencere açıkken de aynı yerde (alt pencere düğmelerini örtmez) */
 #toast,#feedback{position:fixed!important;top:calc(12px + env(safe-area-inset-top))!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;z-index:100;width:max-content;max-width:min(92vw,420px);padding:12px 18px;border-radius:14px;background:#2b3340!important;color:#fff!important;border:1px solid var(--mid);box-shadow:0 12px 32px #000b;font:700 15px/1.35 var(--body);text-align:center;pointer-events:none}
 #toast:empty,#feedback:empty{display:none}
-/* Oda sohbeti: yazı kutusuna dokunulmadıkça kutu kaydırmayı yakalamaz, sayfa akar */
-.chatBox:not(:has(input:focus,textarea:focus)) #chatLog{overflow:hidden;overscroll-behavior:auto}
+#chatEarlier{height:var(--tap);white-space:nowrap}
 /* Hazırlık skorunun rengi sonucu söyler */
 .score.good{color:var(--good)}.score.mid{color:var(--mid)}.score.low{color:var(--low)}
 /* Takım raporu: üç değer tek satır */
@@ -1243,7 +1257,8 @@ dialog#modal>.stack>.between>.mini{min-width:44px;min-height:44px}
  .trainingLog td:nth-child(6){white-space:nowrap}
 }
 .trainingPlan .planTabs .tabs{gap:6px}
-.trainingPlan .planTabs .tabs button{gap:5px;padding-inline:7px;font-size:13px;letter-spacing:-.1px}
+.trainingPlan .planTabs .tabs button{min-height:44px;gap:5px;padding:4px 7px;font-size:13px;letter-spacing:-.1px}
+.trainingPlan .planTabs .tabs button>span{flex:1;text-align:center;white-space:normal;line-height:1.2}
 .trainingPlan .planTabs .tabs button .trainIcon{width:16px;height:16px}
 
 /* Sponsor kimliği: Ana altın, Forma gümüş-mavi, Stadyum bronz; şirket logoları */
@@ -1408,7 +1423,7 @@ dialog#modal>.stack>.between>.mini{min-width:44px;min-height:44px}
 .betPage #teamQuery{flex:1 1 100%}
 .slip>.between small{white-space:nowrap}
 @media(max-width:380px){
- .trainingPlan .planTabs .tabs button{gap:4px;padding-inline:6px;font-size:12px;letter-spacing:-.2px}
+ .trainingPlan .planTabs .tabs button{gap:4px;padding-inline:4px;font-size:12px;letter-spacing:-.2px}
  .trainingPlan .planTabs .tabs button .trainIcon{width:14px;height:14px}
 }
 @media(max-width:340px){
@@ -1456,9 +1471,21 @@ dialog#modal>.stack>.between>.mini{min-width:44px;min-height:44px}
  .marketCard .seg{min-height:44px;padding-block:2px}
  .marketCard .scoutForm button{min-height:44px;padding-block:6px}
 }
+@media(min-width:568px) and (max-height:500px){
+ .scoutForm{grid-template-columns:minmax(114px,1fr) minmax(100px,.9fr) 1fr minmax(120px,1.15fr) .8fr;gap:4px;scroll-margin-bottom:calc(75px + env(safe-area-inset-bottom))}
+ .scoutForm>.prime,.scoutForm>.scoutWait{grid-area:1/5;padding:4px}
+ .scoutForm>.scoutWait{font-size:14px;line-height:1.2}
+}
+@media(max-width:389px),(min-width:568px) and (max-width:759px) and (max-height:500px){
+ .scoutForm select,.scoutForm #scoutTraitBtn{padding-left:6px;font-size:13px}
+}
+@media(max-width:349px),(min-width:568px) and (max-width:759px) and (max-height:500px){
+ .scoutForm select:last-of-type{font-size:12px}
+ .scoutForm select{padding-right:20px!important;background-position:calc(100% - 11px) 50%,calc(100% - 6px) 50%}
+ .scoutForm #scoutTraitBtn{padding-right:20px}
+ #scoutTraitBtn::after{right:6px}
+}
 @media(max-width:389px){
- .trainingPlan .planTabs .tabs button{flex-direction:column;justify-content:center;gap:2px;padding:4px 1px}
- .scoutForm select{padding-left:6px;font-size:13px}
  .roomline.card{padding-inline:10px}
  .roomline summary{font-size:13px;gap:4px}
  .roomline summary b{white-space:nowrap}
@@ -1536,7 +1563,7 @@ div.starCard{row-gap:2px}
 body:has(#mac3b) #toast{top:calc(70px + env(safe-area-inset-top))!important}
 @media (orientation:landscape) and (max-height:500px){body:has(#mac3b) #toast{top:calc(84px + env(safe-area-inset-top))!important}}
 
-</style></head><body><input id="file" type="file" hidden="" accept=".json"><div id="app"><header class="top"><div class="shell between"><div class="brand"><svg viewBox="0 0 42 36" fill="#bcf650" aria-hidden="true"><path transform="matrix(1 0 -.26 1 4.68 0)" d="M18.5 .2A18 18 0 0 0 18.5 35.8V28A10.3 10.3 0 0 1 18.5 8ZM23.5 .2A18 18 0 0 1 23.5 35.8V28A10.3 10.3 0 0 0 23.5 8Z"></path><path d="M26.3 18a5.3 5.3 0 1 1-10.6 0 5.3 5.3 0 1 1 10.6 0"></path></svg>SANTRA<small>FUTBOL MENAJERİ</small></div><span class="tag">2026 / 27</span></div></header><main class="entryMain"><div class="entry"><section class="entryPoster"><div class="posterBg"></div><div class="posterTags"><span class="ptag light">BAVB GAMES</span><span class="ptag">BYBRQOFFICIAL</span></div><div class="posterBody"><h1 class="heroLines" aria-label="Senin kariyerin. Senin kulübün. Senin hikayen."><span class="heroWord">Senin</span><span class="heroList"><span>kariyerin<b>.</b></span><span>kulübün<b>.</b></span><span>hikayen<b>.</b></span></span></h1></div></section><div class="card stack entryCard yayinGiris"><input id="roomInput" class="davetGir" maxlength="120" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="Oda ya da menajer kodu" aria-label="Oda ya da menajer kodu" value=""><button class="prime w">Katıl</button><p id="conn" role="status"></p></div></div></main></div><dialog id="modal"></dialog><div id="toast"></div><script>(()=>{const V={iv:'XyepiVq+5EjJ4QjI',tur:310000,t:'A7UOgCpnNa+I2pHplUAmww==',k:[{"i":"Vm/boaJx9mbs7rur","s":"UBATG/lM5UjBXLIhAsWmlwul28I/6gGPHpufZrLIPIME9j83xzUHQ9mtmKUhoLMUIjQd+5ae5bA="},{"i":"PcGU9FEptzCVVxiM","s":"L5SXjMhCp4RT64sW8D107roDLEF7rttD2A18W+jWEB6wgrY4Xc20tTrEusWm5ASyNqObjCCu/7o="},{"i":"5eXDM4sebCOUiQYa","s":"5vC+ugftq5TEwEXGvrLzh1GyViw0KdAvDSxq3pwQyuGK3cDABiLSJQxByNO/Ji3dz88lFQSlJBI="},{"i":"R22xjUfsvPOr5ek/","s":"Cx2Y4G60F3FzmLbumH8j2mXG63xi1dUXs58er+8P0hw/kRYmirR3rWpdBfEdlEm8rBXQe1gdSKQ="},{"i":"eUwqayblyg1ZaNQL","s":"TRv9JSA6supKDYC7xgY5oMwSutG6wS11kiqimVhAZjvdnpQHmWDdLFZ7x/cRpGILerFMfXn1CK0="},{"i":"ufruQDn6/wR6jv/T","s":"fDi/95yjrqfTixb6/aFhAxXOaJjX7S6k/G29T61moaC1w1sak6B7yAEEWJ1gJMpSPc/XeduBNsE="},{"i":"zh6l13l+ZxHwC+uL","s":"edOigPinU1mahcrWn+j18dDhH7DA/WeNMhBRA0AQeBLpco3bUUGQxIpu6UpNdjmBy1bQbjFqxG8="},{"i":"2lwAFeD5ext01zLK","s":"gwOHyByzh4s7Pi3zoqESKSgd8ro+z1lzM/9xISSetyN3wv90qIacGGMbqU9ZmR/MuxiOQ8vX0jg="},{"i":"WaAezR4hNW75hb30","s":"ukpp+XfLeTLZmW5uxKu7eaa+cSjyDTQyQOKuIDkXD/hFnHkRYIHA957Y90Ub8uZ6Rp5bKEB0pjs="},{"i":"Eq6N7WavfvgkQ+Bh","s":"VaA5/VnxqDGjU8dux/FvdORYK01FAWyr+ustogX2yDLB1kIZUgjC0y6ZQhi9GeGLQO00Di6trKk="},{"i":"YyVJ2PBoUjoNjcgQ","s":"hVWvgT/l/CluRu7oIEpfBHqXZv71NOQ5PnwN0quwetfCzgKFEG25eJEF5VELnJj3/pEprB9+KCU="},{"i":"CFmgMwtuv1erio/Z","s":"4WPyJzHLvjbJIjiVr9Fy4NUFj/PQSFtKOuhSWQ+EPyw3J3rEyrMuev3oSUJPU4rL0b9ku8S3wEc="}]},B=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+</style></head><body><input id="file" type="file" hidden="" accept=".json"><div id="app"><header class="top"><div class="shell between"><div class="brand"><svg viewBox="0 0 42 36" fill="#bcf650" aria-hidden="true"><path transform="matrix(1 0 -.26 1 4.68 0)" d="M18.5 .2A18 18 0 0 0 18.5 35.8V28A10.3 10.3 0 0 1 18.5 8ZM23.5 .2A18 18 0 0 1 23.5 35.8V28A10.3 10.3 0 0 0 23.5 8Z"></path><path d="M26.3 18a5.3 5.3 0 1 1-10.6 0 5.3 5.3 0 1 1 10.6 0"></path></svg>SANTRA<small>FUTBOL MENAJERİ</small></div><span class="tag">2026 / 27</span></div></header><main class="entryMain"><div class="entry"><section class="entryPoster"><div class="posterBg"></div><div class="posterTags"><span class="ptag light">BAVB GAMES</span><span class="ptag">BYBRQOFFICIAL</span></div><div class="posterBody"><h1 class="heroLines" aria-label="Senin kariyerin. Senin kulübün. Senin hikayen."><span class="heroWord">Senin</span><span class="heroList"><span>kariyerin<b>.</b></span><span>kulübün<b>.</b></span><span>hikayen<b>.</b></span></span></h1></div></section><div class="card stack entryCard yayinGiris"><input id="roomInput" class="davetGir" maxlength="120" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="Oda ya da menajer kodu" aria-label="Oda ya da menajer kodu" value=""><button class="prime w">Katıl</button><p id="conn" role="status"></p></div></div></main></div><dialog id="modal"></dialog><div id="toast"></div><script>(()=>{const V={iv:'17KHWNQWFSAS01gc',tur:310000,t:'UIeFGorfic+55nSltbkJRw==',k:[{"i":"YhStmahtbpYOBD68","s":"CaISTxBbQ24L+EDhSBJWDiggJTw3R1w7COluc1JJo/gsgWZLNWmMexfIMvDBkkCzzL7B7zwD7DM="},{"i":"P8VDfemwyZqc6R5C","s":"kArYYyRLpcY09I1aSCD/EQysPtcYXktoWYu3pJ1HRChqigDmWcJOVoAhB8i+gq7g0l9nypjJd9A="},{"i":"Z8zkJh7w4YAvr1ED","s":"FKzL1pZTlxa/nvMhaBIqfJKQ6+ioueaLdbdNnzbIj8+mjnjKWItu5DFnpyItgdS0j6cKiYOCuhI="},{"i":"sMvdhhMLA9O2jXgV","s":"bFrwO6vORsa7wz3rEdPwlME8XSReoYl1IzxZ10QVgU6AsSdD+4+etux92t3UId6shiVMVlXXCj4="},{"i":"SMq3YJiHvsI4/sFN","s":"6+021yvZEZMwqp7PRKYpQu1DEhZPxXOQS2KGEPHuZURkj5S0E/NYrgRKQu8PhstyDUz/TJkE2A8="},{"i":"GE0DtEZTS05JwnHi","s":"09+PqsH7VT8wFbDD4FabwMvF3PlquG8Hhig2CZ4ZCsQCTgBodd8uPyxFyfJ2bMFONdlMmYWA2KQ="},{"i":"Sw9AtQaQdRVM9R4p","s":"iPeXYFPxS7lYNVsyONLmfd3a4f8QzW/AM/MEdwM7mHF+U2wTNbAGtFey8n5ApLsciA3xh4ZuSoA="},{"i":"ea2J2PSErOtN1LpS","s":"vZEwwqVQKNg3qtP83u1sB0zisexGux8pQTJRJeM2xwHVOKF4EhRsrsMhlptWmgQ76qgwQI4Zq68="},{"i":"sxT6S2RVwTQtauOH","s":"3IUyp9hWfDubz/6WAgyJdhBkIkIiZzHd16OnIzOQ6HGupjObKkIwqt6jGtubftJQ13Xrhpy9X1E="},{"i":"9qQrNpQl4u0iT9nO","s":"r0xjy3xuEVXDn4sm8z9yTQHBJYDZUsfltZ62cPq9ktk4l0+Yr5BG7JgS1Fmn1i+HRpREHWA5DHM="},{"i":"pPvW/S/TDFBCMJK3","s":"jpt0IL1hZxT1yx0NZiVaoJOx052E7uPljeIM4NJ1FO09rwZEA53lYUvkJA5ygv3UI6lI71Fpzko="},{"i":"dY7asgZ9BZiLO2q3","s":"San1XPksv90Tz73fa0sw9AeLLO2o4gLxcfHY7s7XwCGIsW3lrq8W74Sy7k0LG/HmHLTYVCEaKBM="},{"i":"+pj6A/yl9hyiX1SG","s":"WPFt31VBfi2mIEG956qMBxDAEeNSuS4y/vtRYnXatmHEKOOpW3YMTjv4cpjFMN+pg6DFBArtpJc="}]},B=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const yaz=(t,h)=>{const e=document.getElementById('conn');if(e){e.textContent=t;e.className=h?'bad':''}},norm=s=>String(s||'').trim().toUpperCase().split('#').pop().replace(/[\s-]/g,''),
  K8=k=>/^[A-Z2-9]{8}$/.test(k||''),K18=k=>/^[A-Z2-9]{18}$/.test(k||''),oku=k=>{try{return localStorage.getItem(k)||''}catch{return ''}},
  // ODA · ODA/KISI · KISI (menajer kodu tek başına)
