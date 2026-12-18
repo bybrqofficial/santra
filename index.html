@@ -1376,7 +1376,7 @@ dialog#modal>.stack>.between>.mini{min-width:44px;min-height:44px}
 .seatActions{display:flex;gap:8px}.seatActions .mini{flex:1;min-height:44px;white-space:nowrap}
 /* Davet: tek büyük kod (gösterilir ve yazılır), altında durum satırı */
 .davetKod,.davetGir{font:400 40px/1.15 Anton,sans-serif;letter-spacing:.06em;text-align:center;color:#fff;background:#101014;border:1px solid var(--line);border-radius:10px;padding:14px 8px;font-variant-numeric:tabular-nums;width:100%;user-select:all}
-.davetGir{height:auto;text-transform:uppercase;font-size:34px}.davetGir::placeholder{color:var(--mut)}
+.davetGir{height:auto;text-transform:uppercase;font-size:24px;line-height:30px;letter-spacing:.03em}.davetGir::placeholder{color:var(--mut)}.davetGir:placeholder-shown{font-size:17px} /* tek kutu: 8 haneli oda kodu ve 18 haneli menajer kodu 320 px'te sığar */
 .row>.prime.fill+.fill,.row>.prime.fill{min-height:52px}
 .davetDurum{display:flex;align-items:center;gap:8px;font-size:14px;min-height:24px;color:var(--mut)}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--mid);flex:none}.dot.on{background:var(--good)}
@@ -1421,6 +1421,7 @@ dialog#modal>.stack>.between>.mini{min-width:44px;min-height:44px}
 
 /* Telefon denetimi (A4, 18.12.2026): pasif düğme okunur, kupon başlığı ve tutarlar kırılmaz, teklif ve sponsor satırları sığar */
 #modal #conn:empty{display:none}
+.kodSatir{display:flex;gap:8px;align-items:center}.kodSatir>input{flex:1;min-width:0;font-size:14px;letter-spacing:0}.kodSatir>button{flex:none;min-height:44px} /* Kişisel kodum: kod ve bağlantı, her satırda Kopyala */
 .pOffer button:disabled,.slip button.prime:disabled,.sponsorSlot button:disabled,.offerRow button:disabled{opacity:1;background:var(--panel-2);border-color:var(--line);color:var(--mut)}
 .slip>.between:first-child{flex-wrap:wrap;gap:4px 12px}
 .slip>.between:first-child small{margin-left:auto}
@@ -1535,16 +1536,22 @@ div.starCard{row-gap:2px}
 body:has(#mac3b) #toast{top:calc(70px + env(safe-area-inset-top))!important}
 @media (orientation:landscape) and (max-height:500px){body:has(#mac3b) #toast{top:calc(84px + env(safe-area-inset-top))!important}}
 
-</style></head><body><input id="file" type="file" hidden="" accept=".json"><div id="app"><header class="top"><div class="shell between"><div class="brand"><svg viewBox="0 0 42 36" fill="#bcf650" aria-hidden="true"><path transform="matrix(1 0 -.26 1 4.68 0)" d="M18.5 .2A18 18 0 0 0 18.5 35.8V28A10.3 10.3 0 0 1 18.5 8ZM23.5 .2A18 18 0 0 1 23.5 35.8V28A10.3 10.3 0 0 0 23.5 8Z"></path><path d="M26.3 18a5.3 5.3 0 1 1-10.6 0 5.3 5.3 0 1 1 10.6 0"></path></svg>SANTRA<small>FUTBOL MENAJERİ</small></div><span class="tag">2026 / 27</span></div></header><main class="entryMain"><div class="entry"><section class="entryPoster"><div class="posterBg"></div><div class="posterTags"><span class="ptag light">BAVB GAMES</span><span class="ptag">BYBRQOFFICIAL</span></div><div class="posterBody"><h1 class="heroLines" aria-label="Senin kariyerin. Senin kulübün. Senin hikayen."><span class="heroWord">Senin</span><span class="heroList"><span>kariyerin<b>.</b></span><span>kulübün<b>.</b></span><span>hikayen<b>.</b></span></span></h1></div></section><div class="card stack entryCard yayinGiris"><input id="roomInput" class="davetGir" maxlength="60" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="K7PM-4XQ2" aria-label="Davet kodu" value=""><button class="prime w">Katıl</button><p id="conn" role="status"></p><details><summary>Menajer kodum var</summary><input id="returnKey" autocomplete="off" placeholder="Kişisel menajer kodu" aria-label="Kişisel menajer kodu"></details></div></div></main></div><dialog id="modal"></dialog><div id="toast"></div><script>(()=>{const V={iv:'l3oI6hYxwz4JLb6w',tur:310000,k:[{"t":"M2XgpNUq2nh5LUPc41Elcw==","i":"L4anyUy8vHW/3WPK","s":"VaYzfCihFs0RJoixfM6lJaGACDEHqvt0OCTFcdsj/lYPDv+HvlOYVJcvwyMyvWav"},{"t":"II9yqFsV0WYBiTROYGAFhQ==","i":"qwcm6tbxeLMGjvay","s":"aCdoLV4+HMBvp78pLtTYGI+n4LSiruVaqiytZuopd4RekgVU31/WabWAe5+NLrVU"}]},B=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-const yaz=(t,h)=>{const e=document.getElementById('conn');if(e){e.textContent=t;e.className=h?'bad':''}},norm=s=>String(s||'').trim().toUpperCase().split('#').pop().replace(/[\s-]/g,'');
-async function ac(kod,kisisel,sessiz){
- if(!/^[A-Z2-9]{8}$/.test(kod)){if(!sessiz)yaz('Kod 8 harf ve rakam.',true);return}
+</style></head><body><input id="file" type="file" hidden="" accept=".json"><div id="app"><header class="top"><div class="shell between"><div class="brand"><svg viewBox="0 0 42 36" fill="#bcf650" aria-hidden="true"><path transform="matrix(1 0 -.26 1 4.68 0)" d="M18.5 .2A18 18 0 0 0 18.5 35.8V28A10.3 10.3 0 0 1 18.5 8ZM23.5 .2A18 18 0 0 1 23.5 35.8V28A10.3 10.3 0 0 0 23.5 8Z"></path><path d="M26.3 18a5.3 5.3 0 1 1-10.6 0 5.3 5.3 0 1 1 10.6 0"></path></svg>SANTRA<small>FUTBOL MENAJERİ</small></div><span class="tag">2026 / 27</span></div></header><main class="entryMain"><div class="entry"><section class="entryPoster"><div class="posterBg"></div><div class="posterTags"><span class="ptag light">BAVB GAMES</span><span class="ptag">BYBRQOFFICIAL</span></div><div class="posterBody"><h1 class="heroLines" aria-label="Senin kariyerin. Senin kulübün. Senin hikayen."><span class="heroWord">Senin</span><span class="heroList"><span>kariyerin<b>.</b></span><span>kulübün<b>.</b></span><span>hikayen<b>.</b></span></span></h1></div></section><div class="card stack entryCard yayinGiris"><input id="roomInput" class="davetGir" maxlength="120" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="Oda ya da menajer kodu" aria-label="Oda ya da menajer kodu" value=""><button class="prime w">Katıl</button><p id="conn" role="status"></p></div></div></main></div><dialog id="modal"></dialog><div id="toast"></div><script>(()=>{const V={iv:'XyepiVq+5EjJ4QjI',tur:310000,t:'A7UOgCpnNa+I2pHplUAmww==',k:[{"i":"Vm/boaJx9mbs7rur","s":"UBATG/lM5UjBXLIhAsWmlwul28I/6gGPHpufZrLIPIME9j83xzUHQ9mtmKUhoLMUIjQd+5ae5bA="},{"i":"PcGU9FEptzCVVxiM","s":"L5SXjMhCp4RT64sW8D107roDLEF7rttD2A18W+jWEB6wgrY4Xc20tTrEusWm5ASyNqObjCCu/7o="},{"i":"5eXDM4sebCOUiQYa","s":"5vC+ugftq5TEwEXGvrLzh1GyViw0KdAvDSxq3pwQyuGK3cDABiLSJQxByNO/Ji3dz88lFQSlJBI="},{"i":"R22xjUfsvPOr5ek/","s":"Cx2Y4G60F3FzmLbumH8j2mXG63xi1dUXs58er+8P0hw/kRYmirR3rWpdBfEdlEm8rBXQe1gdSKQ="},{"i":"eUwqayblyg1ZaNQL","s":"TRv9JSA6supKDYC7xgY5oMwSutG6wS11kiqimVhAZjvdnpQHmWDdLFZ7x/cRpGILerFMfXn1CK0="},{"i":"ufruQDn6/wR6jv/T","s":"fDi/95yjrqfTixb6/aFhAxXOaJjX7S6k/G29T61moaC1w1sak6B7yAEEWJ1gJMpSPc/XeduBNsE="},{"i":"zh6l13l+ZxHwC+uL","s":"edOigPinU1mahcrWn+j18dDhH7DA/WeNMhBRA0AQeBLpco3bUUGQxIpu6UpNdjmBy1bQbjFqxG8="},{"i":"2lwAFeD5ext01zLK","s":"gwOHyByzh4s7Pi3zoqESKSgd8ro+z1lzM/9xISSetyN3wv90qIacGGMbqU9ZmR/MuxiOQ8vX0jg="},{"i":"WaAezR4hNW75hb30","s":"ukpp+XfLeTLZmW5uxKu7eaa+cSjyDTQyQOKuIDkXD/hFnHkRYIHA957Y90Ub8uZ6Rp5bKEB0pjs="},{"i":"Eq6N7WavfvgkQ+Bh","s":"VaA5/VnxqDGjU8dux/FvdORYK01FAWyr+ustogX2yDLB1kIZUgjC0y6ZQhi9GeGLQO00Di6trKk="},{"i":"YyVJ2PBoUjoNjcgQ","s":"hVWvgT/l/CluRu7oIEpfBHqXZv71NOQ5PnwN0quwetfCzgKFEG25eJEF5VELnJj3/pEprB9+KCU="},{"i":"CFmgMwtuv1erio/Z","s":"4WPyJzHLvjbJIjiVr9Fy4NUFj/PQSFtKOuhSWQ+EPyw3J3rEyrMuev3oSUJPU4rL0b9ku8S3wEc="}]},B=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const yaz=(t,h)=>{const e=document.getElementById('conn');if(e){e.textContent=t;e.className=h?'bad':''}},norm=s=>String(s||'').trim().toUpperCase().split('#').pop().replace(/[\s-]/g,''),
+ K8=k=>/^[A-Z2-9]{8}$/.test(k||''),K18=k=>/^[A-Z2-9]{18}$/.test(k||''),oku=k=>{try{return localStorage.getItem(k)||''}catch{return ''}},
+ // ODA · ODA/KISI · KISI (menajer kodu tek başına)
+ parca=s=>{const [a='',b='']=norm(s).split('/');return b?[a,K18(b)?b:'']:K18(a)?['',a]:[a,'']};
+async function coz(sir){const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:B(V.t),iterations:V.tur,hash:'SHA-256'},await crypto.subtle.importKey('raw',new TextEncoder().encode(sir),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt']);
+ for(const g of V.k){try{const d=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:B(g.i)},k,B(g.s)));return [d.slice(0,32),new TextDecoder().decode(d.slice(32))]}catch{}}return null}
+async function ac(oda,kisisel,sessiz){
+ if(!K8(oda)&&!kisisel){if(!sessiz)yaz('Kod geçersiz.',true);return}
  if(!crypto.subtle||!window.DecompressionStream){yaz('Bu tarayıcı desteklenmiyor. Güncel Chrome, Safari ya da Edge kullanın.',true);return}
  yaz('Açılıyor…');
- try{const tk=await crypto.subtle.importKey('raw',new TextEncoder().encode(kod),'PBKDF2',false,['deriveKey']);let ic=null;
-  for(const g of V.k){const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:B(g.t),iterations:V.tur,hash:'SHA-256'},tk,{name:'AES-GCM',length:256},false,['decrypt']);
-   try{ic=await crypto.subtle.decrypt({name:'AES-GCM',iv:B(g.i)},k,B(g.s));break}catch{}}
-  if(!ic){try{if(localStorage.getItem('santra-kod')===kod)localStorage.removeItem('santra-kod')}catch{}if(!sessiz)yaz('Kod geçersiz.',true);else yaz('');return}
+ try{const s=oku('santra-kod');let r=null;
+  // Sıra: yazılan oda kodu, menajer kodu, bu cihazın odası (yayından sonra katılan menajer).
+  for(const sir of [...new Set([K8(oda)?oda:'',kisisel,!K8(oda)&&K8(s)?s:''])].filter(Boolean)){r=await coz(sir);if(r)break}
+  if(!r){if(K8(oda)&&s===oda)try{localStorage.removeItem('santra-kod')}catch{}if(!sessiz)yaz('Kod geçersiz.',true);else yaz('');return}
+  const [ic,kod]=r;
   const veri=await (await fetch('oyun.bin',{cache:'no-cache'})).arrayBuffer();let duz;
   try{duz=await crypto.subtle.decrypt({name:'AES-GCM',iv:B(V.iv)},await crypto.subtle.importKey('raw',ic,'AES-GCM',false,['decrypt']),veri)}
   catch{// Önbellekteki eski giriş sayfası yeni oyun dosyasını açamaz (Pages 10 dk önbellek): bu sürüm için bir kez önbelleksiz yenile.
@@ -1555,9 +1562,11 @@ async function ac(kod,kisisel,sessiz){
   try{localStorage.setItem('santra-kod',kod);if(kisisel)localStorage.setItem('doksan-'+kod,kisisel)}catch{}
   history.replaceState(null,'',location.pathname+location.search+'#'+kod);document.open();document.write(html);document.close()
  }catch(e){yaz('Açılamadı: '+e.message,true)}}
-const git=()=>ac(norm(document.getElementById('roomInput').value),norm(document.getElementById('returnKey')?.value||''));
+const git=()=>{const [o,k]=parca(document.getElementById('roomInput').value);ac(o,k)};
 document.getElementById('roomInput').addEventListener('keydown',e=>{if(e.key==='Enter')git()});
 for(const b of document.querySelectorAll('.entryCard button'))b.addEventListener('click',git);
-let s='';try{s=localStorage.getItem('santra-kod')||''}catch{}const h=norm(location.hash);
-if(/^[A-Z2-9]{8}$/.test(h))document.getElementById('roomInput').value=h.slice(0,4)+'-'+h.slice(4);
-if(/^[A-Z2-9]{8}$/.test(h))ac(h,'',true);else if(s)ac(s,'',true)})()</script></body></html>
+// Kişisel bağlantı …/#ODAKODU/KISISELKOD: kod bu cihaza yazılır, adresten silinir, menajer doğrudan kendi kulübüne girer.
+// Kendiliğinden açılış yalnız bağlantıyla ya da bu cihazda kayıtlı menajer varken; yoksa kutu görünür (oda kodu ya da menajer kodu).
+const s=oku('santra-kod'),[h,hk]=parca(location.hash);
+if(K8(h))document.getElementById('roomInput').value=h.slice(0,4)+'-'+h.slice(4);
+if(K8(h)||hk)ac(h,hk,true);else if(K8(s)&&oku('doksan-'+s))ac(s,'',true)})()</script></body></html>
