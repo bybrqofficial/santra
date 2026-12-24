@@ -2339,18 +2339,16 @@ dialog#modal .s-phead .popName{grid-area:1/1;min-width:0;gap:6px;align-items:cen
 dialog#modal .s-phead>.mini{grid-area:1/2}
 dialog#modal .s-phead .pFacts{grid-area:2/1/3/3;min-width:0}
 dialog#modal .s-phead .popName h2{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.s-puy{flex:0 100 auto;min-width:0;margin-left:2px;padding-top:3px;font:600 13px/1.2 var(--govde);color:var(--ikincil);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-dialog#modal .s-phead .s-pkim{flex-wrap:nowrap;gap:8px;margin:0;min-height:32px;white-space:nowrap}
+dialog#modal .s-phead .s-pkim{flex-wrap:wrap;gap:0 10px;margin:0;min-height:32px;white-space:nowrap}
 dialog#modal .s-phead .s-pkim>*{flex:none}
-.s-pay{width:1px;height:14px;background:rgba(255,255,255,.2)}
-dialog#modal .s-phead .s-pkim>.s-pfiz{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+dialog#modal .s-phead .s-pkim>.s-pfiz{flex:0 0 100%;min-width:0;padding-bottom:6px;overflow:hidden;text-overflow:ellipsis;font:600 14px/1.3 var(--govde)}
 .s-parma{position:absolute;inset:0;z-index:-1;pointer-events:none;
  background:linear-gradient(100deg,color-mix(in srgb,var(--kr,#000) 34%,transparent) 0%,color-mix(in srgb,var(--kr,#000) 12%,transparent) 46%,transparent 100%);
  -webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 .s-parma>*{position:absolute;left:-28px;top:50%;width:150px!important;height:150px!important;transform:translateY(-50%) rotate(-10deg);opacity:.2}
 .s-parma>.badge>*{max-width:none}
 .s-parma.yok>.s-ik{left:-6px;width:118px!important;height:118px!important;opacity:.1;color:#fff}
-@media (max-width:350px){dialog#modal .s-phead .s-pkim{gap:6px}dialog#modal .s-phead .popName h2{font-size:23px}}
+@media (max-width:350px){dialog#modal .s-phead .s-pkim{gap:0 8px}dialog#modal .s-phead .popName h2{font-size:23px}}
 
 @media (min-width:660px) and (max-height:500px){
  dialog#modal .s-phead{grid-template-columns:auto minmax(0,1fr) 44px;column-gap:16px;padding-bottom:6px}
@@ -2360,6 +2358,7 @@ dialog#modal .s-phead .s-pkim>.s-pfiz{flex:0 1 auto;min-width:0;overflow:hidden;
  #modal .s-phead~.s-pis{grid-column:2;grid-row:2;margin:0}
  #modal .s-phead~.s-pfz~.s-pis{grid-row:2/span 2}
  dialog#modal .s-phead .pFacts{grid-area:1/2}
+ dialog#modal .s-phead .s-pkim{flex-wrap:nowrap}dialog#modal .s-phead .s-pkim>.s-pfiz{flex:0 1 auto;padding-bottom:0}
  dialog#modal .s-phead>.mini{grid-area:1/3}
 }
 
@@ -2811,10 +2810,10 @@ button.s-kalp:is(.on,[aria-pressed=true]){--kalp:currentColor;color:#ff3b4e!impo
 #roomLine .roomline summary b{color:var(--vurgu-metin,var(--vurgu))}
 .s-odaSure{margin:0 -12px}
 .s-odaSure h3{font-size:14px;margin:8px 12px}
-.s-odaSure .s-tsat{font-size:12px;padding:0 8px;column-gap:4px;grid-template-columns:minmax(0,1fr) 30px 76px 72px!important}
+.s-odaSure .s-tsat{font-size:12px;padding:0 8px;column-gap:4px;grid-template-columns:minmax(0,1fr) 32px 66px 76px!important}
 .s-odaSure .s-tsat.tbas{font-size:11px;letter-spacing:0;color:var(--ikincil)}
 .s-odaSure .s-tsat>*:last-child{text-align:right}
-.s-odaSure .s-tsat>*:nth-child(2){text-align:center}
+.s-odaSure .s-tsat>*:is(:nth-child(2),:nth-child(3)){text-align:center}
 .s-odaSure.s-odaHiz .s-tsat{grid-template-columns:minmax(0,1fr) repeat(4,42px)!important}
 .s-odaHiz .s-tsat>*:nth-child(n+2){text-align:center}
 .s-odaHiz .danger{color:var(--low)}
@@ -3433,7 +3432,7 @@ dialog#modal:has(.s-antresim) .popTitle small{font:700 14px/1.2 var(--govde);col
  <div class="posterTags"><span>BAVB GAMES</span><i></i><span>BYBRQOFFICIAL</span></div>
  <svg class="s-logo" viewBox="0 0 176 36" role="img" aria-label="SANTRA"><g fill="url(#s-gGum)"><path transform="matrix(1 0 -.26 1 4.68 0)" d="M18.5 .2A18 18 0 0 0 18.5 35.8V28A10.3 10.3 0 0 1 18.5 8ZM23.5 .2A18 18 0 0 1 23.5 35.8V28A10.3 10.3 0 0 0 23.5 8Z"></path><path fill-rule="evenodd" transform="matrix(1 0 -.235 1 60 3)" d="M16 10H9.5V7Q9.5 5 8 5T6.5 7Q6.5 9 10 12L13 14.8Q16.4 18 16.4 22Q16.4 30.4 8 30.4Q0 30.4 0 23V19.7H6.7V23Q6.7 25 8.2 25T9.7 23Q9.7 20 6 17L3 14Q0 11 0 7Q0 -.4 8 -.4Q16 -.4 16 7Z"></path><path fill-rule="evenodd" transform="matrix(1 0 -.235 1 78 3)" d="M0 30 3.8 0H15L19 30H12L11.5 24H7.4L7 30ZM7.8 18H11L9.4 5Z"></path><path fill-rule="evenodd" transform="matrix(1 0 -.235 1 99 3)" d="M0 30V0H7L12 16V0H18V30H11L6 14V30Z"></path><path fill-rule="evenodd" transform="matrix(1 0 -.235 1 119 3)" d="M0 0H16V6H11.5V30H4.5V6H0Z"></path><path fill-rule="evenodd" transform="matrix(1 0 -.235 1 137 3)" d="M0 30V0H10Q17 0 17 7V10Q17 14 13.3 15Q17 16 17 20V30H10V20Q10 18 8 18H7V30ZM7 12H8Q10 12 10 10V7Q10 5.5 8 5.5H7Z"></path><path fill-rule="evenodd" transform="matrix(1 0 -.235 1 156 3)" d="M0 30 3.8 0H15L19 30H12L11.5 24H7.4L7 30ZM7.8 18H11L9.4 5Z"></path></g><g fill="var(--vurgu)"><path d="M26.3 18a5.3 5.3 0 1 1-10.6 0 5.3 5.3 0 1 1 10.6 0"></path></g></svg>
  <h1 class="heroLines"><span>Senin kariyerin.</span><span>Senin kulübün.</span><span>Senin hikayen.</span></h1>
- </section><div class="card stack entryCard yayinGiris"><input id="roomInput" class="davetGir" maxlength="120" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="Oda ya da menajer kodu" aria-label="Oda ya da menajer kodu" value=""><button class="prime w">Katıl</button><p id="conn" role="status"></p></div></div></main></div><dialog id="modal"></dialog><div id="toast"></div><script>(()=>{const V={iv:'aqvFJQCj1AsE/u1o',tur:310000,t:'wLkQ7Ff6TLLhBfWRCyPL/Q==',k:[{"i":"sVNBptew1Ubqw1Gm","s":"5G3sSLpceqdUyuwfvX2Mjps4kowUb/hzHoxpPDWE4OpS8+LzvBD3tREN63JSeAT2DfrDXq2PkGE="},{"i":"AmS5hn6Jpzm9Rej6","s":"gMYkzWv9RK5rRqNl4IDYA1+UIeiTNILbnuHG9CmAWIWsldwmPl2mdxBStDILLfPDE6AHS/zqG+s="},{"i":"EDhdT4lKhjyckLi5","s":"b/P/K+chN1BIZDFXmM64Nb4J0A2eZKgUtnfCTdBgNXt3RyuUFZKTX5xb7R90fx5GDIChBfPcpt4="},{"i":"CG07csAqyUGofjFF","s":"Wov5G6k+742QJBlr/ewu8uUuWYc+4DiCCF6guxMUQFfyU+iw0mPdID37gs9Vb6iVakzc7raFPkY="},{"i":"Ar5FOcXZmmpE24ch","s":"JIOTecot7M7cfZO/qfRhJnrc+s4rEGhKVnS1GlespLxsY1cOaAABLb/l9Lk3PPxHnN+iP5tISwU="},{"i":"gVsyF7VwxXpzV5Wb","s":"fS5y+Tt+yCoYvZ2rNWHT1Z3CBhfl0UnZ8gmjVoYrhtYyVi+OKEwLIptxXx+A67FIBNRGjU8I8Rg="},{"i":"Zt31MRMsBNPJ2jvJ","s":"yqEaV7qo/JGO4IbCv0Zmi4JRLWdJHsDkZBtIzunqRpjzRz2CPUJxIq7PPcF6AhuOdX6ADIq+b0U="},{"i":"3vyYMugBHhPYrqhq","s":"hpcdNLISPC7YhAzrd2X7psDBkGlAusFwyd7YA1KXKhM6P2SSPUuIKrgub7kEQ05wn0lXtM+YH9A="},{"i":"/c947tRfq8qfDBkV","s":"RYX6xaDf6/ZeKRE+79UZsclFraMQ6eTnx5ejFhNT9y8bjp/lqxXYhdOtyWgdxzQwrSlIUPhwMW4="},{"i":"IrbhOZMATciz4MnO","s":"X5lKKQDIbtXDJdWNy/wXS7J7GXJ9pDuFo1y6rZ/M4/eFLzOhYeyUjl/Lh5ipZfVi/hupb5N/PjM="},{"i":"rOYakOHuQUfkP1C3","s":"HrRayAy2Pv/HPZwQkYFflj1ZDB4zGFXD+8Y5zuQfi2ddntRInj32Hi8SJF/qjpeFO+FkCId+YYo="},{"i":"2i8MUJ7aWzjAoEt5","s":"5WHCdpY92Twyjz2+fmGEvqT5CJ951BvjY338jDrBrNjJ9gHzOYKPOP8JuHXpJqicJwpdqth4evo="},{"i":"D+IGntKpluHO89yD","s":"P2qnZrRehk8jQiCYSf3fgsVL1VNXJh/mAwNQVemwbIqOSI1IcnCCzn1isqgN1vWuu7nfuQ1G6QY="},{"i":"YAugqikpXVPrKB6L","s":"SxCBjRthMytZmNKkg+dyEuONdOoyDJhbXxh/p42bLRcl9gU6aS3ji2nag4wqGwxs3XI5Y7KVvH0="},{"i":"JuJg/e8qO18N75U+","s":"fSi1jrROsFUCkttOCAE5Iz1E5TjKecACSwih3wqtI40IG8zwbel+o//P1yaOFQ97Q3FP2YsAgS8="},{"i":"YecboUhyvdTIfeae","s":"t5KXLuRUz+itawxzEoDhSBQ12MWLs2F0oBQEEearVxaH9n/5I5EJRc1P/VUWHYHBRf3zUn526Q8="}]},B=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+ </section><div class="card stack entryCard yayinGiris"><input id="roomInput" class="davetGir" maxlength="120" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="Oda ya da menajer kodu" aria-label="Oda ya da menajer kodu" value=""><button class="prime w">Katıl</button><p id="conn" role="status"></p></div></div></main></div><dialog id="modal"></dialog><div id="toast"></div><script>(()=>{const V={iv:'+yArrPHNex4N2DsJ',tur:310000,t:'Pw/S0FyOR9gDO12QrwzSRw==',k:[{"i":"hROnj3m+jPMf7saQ","s":"16MwTcz3Z1tBRzFmIMuiEw45asQocXfNch7FzR6IN78y4DdG0nLl7RfmxlkEdUaH1RkTk3+zGTo="},{"i":"UBBjkZfaV00Fdild","s":"ZPAtdkpYTlyBfQ6DetvT+EgnGPQrYfs12Qr/3kw6BNCzQUqGQCp+Ty87KOkjCi1GEQeXM6/6p04="},{"i":"vNIRPzrWSBdljnz0","s":"/a8tEzIXNTe1dSbi+/FsFUCx6HKti4+yN3IupVmvkP6Y2idtm8UomTjQ5UIvbV4Boxk7O32yh/o="},{"i":"xSxXg4V+w12L6P2u","s":"XpqiahCU4zW7rycFgrLVSiGsBUJ2KOIvp0hk+b/z0SfSeJQCPd5ikjcSsCaD9PulbyziXMeXUMQ="},{"i":"E/fGRX8UNrJnfyw1","s":"VkYGcy+I5KlewhVZ267nizUGv8e4kynoocOQF4K/0By55z+MAN6tCBPHSaTgkcD4wh6fBhWVSW8="},{"i":"LKED/gD3mt2gQkbR","s":"pppx1MmRmiV/Az8L3Veovbsfvn5zfkKaNi8EtCTmb57jjW1UXMCPXOyvxN/AX55b4m9SJPDsejw="},{"i":"Asic9RXtu6ytntwJ","s":"CtnUpLv5m64ZMQFxNWbZm1OZeVyIpOCKJerl6gmMsDrIRpPh8GgHtyBFxJM+wNgoLdTrel07nyk="},{"i":"Wep3tcTPAuPPCfIl","s":"EoQMStWV32vpCCSJU/oD77uAf/KlxwA587VmLThD0lBBQXqXR1BRqErYzpyi1EPrS+IlDjUrVAw="},{"i":"AyTIuyDpngK6Ardr","s":"yH6fHc8u6jdgyeqB7Gegw98cjAlzlwSeCpLm02HqiTc9FcFDVBe5iBbtBgxvc/7njPkaKt0INz0="},{"i":"5hMNQN12e4NvFxUa","s":"m4+Pt+uXjSvF/eqT5rnVeMg+Wnd+aCfr2sWRYJHIymPE3t0v/Rv2DDhjCOjrAcaXVbUaP+3zzHg="},{"i":"1ueD6PprxqPKWjDr","s":"2EAY1jySQHRXDgrKCE4UyXJxSmHHJd2vddDu1KoEdZFnjBZE5N3peXKDjcvzXD9cQc3A1OYv40c="},{"i":"0WDnwt4w1KxKkBj9","s":"P9KOczjCC4dyNfVFaOy6/7gULtDUeVetXT9JrfDuY5dUcA9dMHzVpWjL1YXfYYkfTR+s12Ad2j0="},{"i":"L+Y1xec+0Ud5os1N","s":"hSoIcsNyU6Y77t1kEoQq54mN4Xbha94OwlOB3of3ECZ2uy5fURjQind0uLgZj8PIiqKYQbhxz7Q="},{"i":"cRaayzQVyZxnJ+Up","s":"94dX9c2rKHNw8sR+gWdxqAnjfptDbGVu2ll/cy8FngLrv3GfKTmJRsdoHu/Fwp4qNAlLPCA1qMI="},{"i":"DWteRVxj1p8+kXP5","s":"LYEIItQsYMmlElryOlA/Agz8O7eWF/PDntW9XmZjfnYMvPqYandh7nDFgnt30ve+VQfa9Zr6ZEE="},{"i":"gFF8Ow5lqz7WlyRZ","s":"onBcSSktvnasO99MlPQhA45gGFvX18AT/54cKOx5GxYjmb95/Lq0VLv00z8dRPeTzNkKiUms3Do="}]},B=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const yaz=(t,h)=>{const e=document.getElementById('conn');if(e){e.textContent=t;e.className=h?'bad':''}},norm=s=>String(s||'').trim().toUpperCase().split('#').pop().replace(/[\s-]/g,''),
  K8=k=>/^[A-Z2-9]{8}$/.test(k||''),K18=k=>/^[A-Z2-9]{18}$/.test(k||''),oku=k=>{try{return localStorage.getItem(k)||''}catch{return ''}},
  // ODA · ODA/KISI · KISI (menajer kodu tek başına)
